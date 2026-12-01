@@ -1,0 +1,430 @@
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4F7FA">
+  <title>Bright English</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <link rel="stylesheet" href="css/speaking.css">
+</head>
+<body><div style="display: contents;"></div>
+  <div class="app-shell">
+    <div class="glass p-3 sm:p-4 md:p-6 lg:p-8 min-h-[92vh]">
+      <header class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between mb-5 md:mb-6 header-compact">
+        <div class="min-w-0">
+          <div class="chip glass-soft mb-3 w-fit text-slate-600">
+            <span>🌿</span>
+            <span>B2 Monologue Practice · Anxiety-Friendly</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">Bright English</h1>
+          <p class="text-slate-500 mt-2 max-w-2xl text-sm sm:text-base">
+            A calm speaking space to practise B2-style EOI monologues with live transcription,
+            gentle timing, supportive feedback and optional audio download.
+          </p>
+        </div>
+
+        <div class="glass-soft p-4 md:p-5 min-w-0 md:min-w-[280px] max-w-full md:max-w-[360px]">
+          <p class="text-sm text-slate-500 mb-2">Today’s support thought</p>
+          <p id="microcopy" class="text-base sm:text-lg font-medium text-slate-700 leading-relaxed">Breathe. You are still in control.</p>
+        </div>
+      </header>
+
+      <section id="screen-home" class="section-fade">
+        <div class="grid lg:grid-cols-[1.1fr_.9fr] gap-4 md:gap-6 items-stretch">
+          <div class="glass-soft p-5 sm:p-6 md:p-8 flex flex-col justify-between">
+            <div>
+              <div class="chip bg-white/60 text-slate-600 mb-4">Before you begin</div>
+              <h2 class="text-2xl md:text-3xl font-semibold mb-3">Let your body settle first</h2>
+              <p class="text-slate-500 mb-8 max-w-xl text-sm sm:text-base">
+                This breathing moment is here to reduce pressure before speaking.
+                There is no rush. You can only continue after a full breathing cycle.
+              </p>
+            </div>
+
+            <div class="breathing-wrap mb-6">
+              <div class="breathing-ring"></div>
+              <div class="breathing-core">
+                <div>
+                  <div id="breathLabel" class="text-[11px] sm:text-sm uppercase tracking-[.2em] text-slate-400 mb-1">Breathe out</div>
+                  <div id="breathCount" class="text-2xl sm:text-3xl font-semibold text-slate-700">5</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="controls-stack items-center justify-center lg:justify-start">
+              <button id="skipBreathingBtn" class="btn bg-white/70 text-slate-700 border border-white/80">
+                I need one more cycle
+              </button>
+              <button id="continueBtn" class="btn bg-slate-900 text-white shadow-lg" disabled="">
+                Continue to topics
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-soft p-5 sm:p-6 md:p-8">
+            <div class="chip bg-white/60 text-slate-600 mb-4">How it works</div>
+            <div class="space-y-4 text-slate-600 text-sm sm:text-base">
+              <div class="glass-soft p-4">
+                <p class="font-semibold text-slate-800 mb-1">1. Choose a topic</p>
+                <p>Pick one CEFR B2 topic and then select one of five monologue tasks.</p>
+              </div>
+              <div class="glass-soft p-4">
+                <p class="font-semibold text-slate-800 mb-1">2. Speak with support</p>
+                <p>See live transcription, a gentle timer and a calm pause button if you need a breath.</p>
+              </div>
+              <div class="glass-soft p-4">
+                <p class="font-semibold text-slate-800 mb-1">3. Reflect, then decide</p>
+                <p>You receive positive B2-style feedback first. Only then can you choose to save your recording.</p>
+              </div>
+              <div class="glass-soft p-4">
+                <p class="font-semibold text-slate-800 mb-1">EOI-inspired criteria</p>
+                <p>Communicative effectiveness, fluency and pronunciation, grammar range and control, and lexical range.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-topics" class="section-fade hide">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-5 md:mb-6">
+          <div>
+            <div class="chip bg-white/60 text-slate-600 mb-3">Step 1</div>
+            <h2 class="text-2xl md:text-4xl font-semibold">Choose a topic area</h2>
+            <p class="text-slate-500 mt-2 text-sm sm:text-base">Ten B2-friendly themes, each with five practice tasks.</p>
+          </div>
+          <button class="btn bg-white/70 text-slate-700 border border-white/80" onclick="goHome()">
+            Back to breathing
+          </button>
+        </div>
+
+        <div id="topicsGrid" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4"><button class="topic-card glass-soft p-5 text-left bg-[rgba(220,214,255,.55)]">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-2xl mb-3">📣</div>
+              <h3 class="text-xl font-semibold text-slate-800 break-words">Advertising</h3>
+              <p class="text-slate-600 mt-2 text-sm sm:text-base">5 B2 monologue tasks to practise with confidence.</p>
+            </div>
+            <div class="chip bg-white/70 text-slate-600 shrink-0">5 prompts</div>
+          </div>
+        </button><button class="topic-card glass-soft p-5 text-left bg-[rgba(215,245,234,.60)]">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-2xl mb-3">🌍</div>
+              <h3 class="text-xl font-semibold text-slate-800 break-words">Environment</h3>
+              <p class="text-slate-600 mt-2 text-sm sm:text-base">5 B2 monologue tasks to practise with confidence.</p>
+            </div>
+            <div class="chip bg-white/70 text-slate-600 shrink-0">5 prompts</div>
+          </div>
+        </button><button class="topic-card glass-soft p-5 text-left bg-[rgba(215,235,255,.65)]">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-2xl mb-3">🩺</div>
+              <h3 class="text-xl font-semibold text-slate-800 break-words">Health</h3>
+              <p class="text-slate-600 mt-2 text-sm sm:text-base">5 B2 monologue tasks to practise with confidence.</p>
+            </div>
+            <div class="chip bg-white/70 text-slate-600 shrink-0">5 prompts</div>
+          </div>
+        </button><button class="topic-card glass-soft p-5 text-left bg-[rgba(255,230,207,.65)]">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-2xl mb-3">🎓</div>
+              <h3 class="text-xl font-semibold text-slate-800 break-words">Education</h3>
+              <p class="text-slate-600 mt-2 text-sm sm:text-base">5 B2 monologue tasks to practise with confidence.</p>
+            </div>
+            <div class="chip bg-white/70 text-slate-600 shrink-0">5 prompts</div>
+          </div>
+        </button><button class="topic-card glass-soft p-5 text-left bg-[rgba(220,214,255,.50)]">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-2xl mb-3">💻</div>
+              <h3 class="text-xl font-semibold text-slate-800 break-words">New Technologies</h3>
+              <p class="text-slate-600 mt-2 text-sm sm:text-base">5 B2 monologue tasks to practise with confidence.</p>
+            </div>
+            <div class="chip bg-white/70 text-slate-600 shrink-0">5 prompts</div>
+          </div>
+        </button><button class="topic-card glass-soft p-5 text-left bg-[rgba(215,235,255,.55)]">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-2xl mb-3">✈️</div>
+              <h3 class="text-xl font-semibold text-slate-800 break-words">Travel and Tourism</h3>
+              <p class="text-slate-600 mt-2 text-sm sm:text-base">5 B2 monologue tasks to practise with confidence.</p>
+            </div>
+            <div class="chip bg-white/70 text-slate-600 shrink-0">5 prompts</div>
+          </div>
+        </button><button class="topic-card glass-soft p-5 text-left bg-[rgba(215,245,234,.55)]">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-2xl mb-3">💼</div>
+              <h3 class="text-xl font-semibold text-slate-800 break-words">Work and Employment</h3>
+              <p class="text-slate-600 mt-2 text-sm sm:text-base">5 B2 monologue tasks to practise with confidence.</p>
+            </div>
+            <div class="chip bg-white/70 text-slate-600 shrink-0">5 prompts</div>
+          </div>
+        </button><button class="topic-card glass-soft p-5 text-left bg-[rgba(255,220,229,.55)]">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-2xl mb-3">📱</div>
+              <h3 class="text-xl font-semibold text-slate-800 break-words">Social Media</h3>
+              <p class="text-slate-600 mt-2 text-sm sm:text-base">5 B2 monologue tasks to practise with confidence.</p>
+            </div>
+            <div class="chip bg-white/70 text-slate-600 shrink-0">5 prompts</div>
+          </div>
+        </button><button class="topic-card glass-soft p-5 text-left bg-[rgba(255,230,207,.58)]">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-2xl mb-3">🎭</div>
+              <h3 class="text-xl font-semibold text-slate-800 break-words">Culture and Entertainment</h3>
+              <p class="text-slate-600 mt-2 text-sm sm:text-base">5 B2 monologue tasks to practise with confidence.</p>
+            </div>
+            <div class="chip bg-white/70 text-slate-600 shrink-0">5 prompts</div>
+          </div>
+        </button><button class="topic-card glass-soft p-5 text-left bg-[rgba(220,214,255,.45)]">
+          <div class="flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-2xl mb-3">🏙️</div>
+              <h3 class="text-xl font-semibold text-slate-800 break-words">Living in Society</h3>
+              <p class="text-slate-600 mt-2 text-sm sm:text-base">5 B2 monologue tasks to practise with confidence.</p>
+            </div>
+            <div class="chip bg-white/70 text-slate-600 shrink-0">5 prompts</div>
+          </div>
+        </button></div>
+      </section>
+
+      <section id="screen-prompts" class="section-fade hide">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-5 md:mb-6">
+          <div>
+            <div class="chip bg-white/60 text-slate-600 mb-3">Step 2</div>
+            <h2 id="promptsTitle" class="text-2xl md:text-4xl font-semibold">Choose your task</h2>
+            <p id="promptsSubtitle" class="text-slate-500 mt-2 text-sm sm:text-base">Pick one monologue task and start when you feel ready.</p>
+          </div>
+          <button class="btn bg-white/70 text-slate-700 border border-white/80" onclick="backToTopics()">
+            Back to topics
+          </button>
+        </div>
+
+        <div id="promptsGrid" class="grid lg:grid-cols-2 gap-4"></div>
+      </section>
+
+      <section id="screen-practice" class="section-fade hide">
+        <div class="grid xl:grid-cols-[1.2fr_.8fr] gap-4 md:gap-6">
+          <div class="space-y-5 min-w-0">
+            <div class="glass-soft p-4 sm:p-5 md:p-7 min-w-0">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-5">
+                <div class="min-w-0">
+                  <div class="chip bg-white/60 text-slate-600 mb-3">Step 3</div>
+                  <h2 id="practiceTopic" class="text-2xl md:text-3xl font-semibold break-words"></h2>
+                  <p id="practiceTask" class="text-slate-600 mt-2 max-w-3xl leading-relaxed text-sm sm:text-base"></p>
+                </div>
+                <button class="btn bg-white/70 text-slate-700 border border-white/80 shrink-0" onclick="backToPrompts()">
+                  Change task
+                </button>
+              </div>
+
+              <div class="grid sm:grid-cols-3 gap-4 mb-5">
+                <div class="glass-soft p-4">
+                  <p class="text-sm text-slate-500 mb-1">Time</p>
+                  <p id="timer" class="text-3xl font-semibold timer-neutral">00:00</p>
+                </div>
+                <div class="glass-soft p-4">
+                  <p class="text-sm text-slate-500 mb-1">Minimum B2 target</p>
+                  <p class="text-2xl font-semibold text-slate-700">2:00</p>
+                </div>
+                <div class="glass-soft p-4">
+                  <p class="text-sm text-slate-500 mb-1">Gentle conclusion cue</p>
+                  <p class="text-2xl font-semibold text-slate-700">3:00</p>
+                </div>
+              </div>
+
+              <div class="sticky-controls">
+                <div class="controls-stack mb-5">
+                  <button id="startBtn" class="btn bg-slate-900 text-white">
+                    Start speaking
+                  </button>
+                  <button id="stopBtn" class="btn bg-rose-200 text-slate-800" disabled="">
+                    Finish practice
+                  </button>
+                  <button id="panicBtn" class="btn bg-sky-200 text-slate-800" disabled="">
+                    I need a breathing pause
+                  </button>
+                </div>
+              </div>
+
+              <div id="panicBox" class="glass-soft p-5 mb-5 hide">
+                <p class="text-sm uppercase tracking-[.18em] text-slate-400 mb-2">Pause mode</p>
+                <p class="text-xl font-medium text-slate-700 mb-2">Nothing is going wrong.</p>
+                <p class="text-slate-500 mb-4 text-sm sm:text-base">
+                  Breathe in for 4, hold for 2, breathe out for 6. When you feel steady, continue.
+                </p>
+                <div class="controls-stack">
+                  <button id="resumeBtn" class="btn bg-slate-900 text-white">
+                    I’m ready to continue
+                  </button>
+                </div>
+              </div>
+
+              <div class="glass-soft p-4 sm:p-5 min-w-0">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+                  <div class="min-w-0">
+                    <p class="text-sm uppercase tracking-[.18em] text-slate-400">Live transcription</p>
+                    <p class="text-slate-500 text-sm">This is here to reassure you that your speech is being understood.</p>
+                  </div>
+                  <div id="speechStatus" class="chip bg-white/60 text-slate-600">Waiting to start</div>
+                </div>
+                <div id="transcript" class="transcript-box scroll-soft rounded-[22px] bg-white/70 p-4 sm:p-5 text-slate-700 leading-7 sm:leading-8 text-sm sm:text-base"></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="space-y-5 min-w-0">
+            <div class="glass-soft p-5 sm:p-6">
+              <div class="chip bg-white/60 text-slate-600 mb-3">Helpful structure</div>
+              <h3 class="text-xl font-semibold mb-3">A simple B2 monologue plan</h3>
+              <ol class="space-y-3 text-slate-600 list-decimal pl-5 text-sm sm:text-base">
+                <li>Introduce the topic clearly.</li>
+                <li>State your main opinion or position.</li>
+                <li>Give two or three developed reasons.</li>
+                <li>Add an example or personal observation.</li>
+                <li>Conclude naturally.</li>
+              </ol>
+            </div>
+
+            <div class="glass-soft p-5 sm:p-6">
+              <div class="chip bg-white/60 text-slate-600 mb-3">Useful language</div>
+              <div class="space-y-3 text-slate-600 text-sm sm:text-base break-words">
+                <p><strong>To begin with</strong>, I think this topic is important because...</p>
+                <p><strong>On the one hand / On the other hand</strong>...</p>
+                <p><strong>What is more</strong>, it can also affect...</p>
+                <p><strong>For example</strong>...</p>
+                <p><strong>To sum up</strong>, I would say that...</p>
+              </div>
+            </div>
+
+            <div class="glass-soft p-5 sm:p-6">
+              <div class="chip bg-white/60 text-slate-600 mb-3">EOI B2 focus</div>
+              <div class="space-y-3 text-slate-600 text-sm sm:text-base">
+                <p>Clear message and task completion.</p>
+                <p>Organised ideas with linking words.</p>
+                <p>Some complex grammar and varied vocabulary.</p>
+                <p>Natural pace, even if there are small pauses.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="screen-feedback" class="section-fade hide">
+        <div class="grid xl:grid-cols-[1.1fr_.9fr] gap-4 md:gap-6">
+          <div class="glass-soft p-4 sm:p-5 md:p-7 min-w-0">
+            <div class="chip bg-white/60 text-slate-600 mb-3">Step 4</div>
+            <h2 class="text-2xl md:text-4xl font-semibold mb-2">Your B2 reflection</h2>
+            <p class="text-slate-500 mb-6 text-sm sm:text-base">
+              First, let’s notice what is already working. Then we’ll add a few technical next steps.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4 mb-6">
+              <div class="glass-soft p-4">
+                <p class="text-sm text-slate-500 mb-1">Topic</p>
+                <p id="fbTopic" class="text-lg font-semibold text-slate-800 break-words"></p>
+              </div>
+              <div class="glass-soft p-4">
+                <p class="text-sm text-slate-500 mb-1">Spoken time</p>
+                <p id="fbTime" class="text-lg font-semibold text-slate-800"></p>
+              </div>
+            </div>
+
+            <div class="space-y-5 mb-6">
+              <div>
+                <div class="flex items-center justify-between mb-2 gap-3">
+                  <p class="font-semibold text-slate-800">Communicative effectiveness</p>
+                  <p id="scoreCommText" class="text-slate-500 text-sm shrink-0"></p>
+                </div>
+                <div class="metric-bar"><div id="scoreComm" class="metric-fill" style="width:0%"></div></div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-2 gap-3">
+                  <p class="font-semibold text-slate-800">Fluency and pronunciation</p>
+                  <p id="scoreFluencyText" class="text-slate-500 text-sm shrink-0"></p>
+                </div>
+                <div class="metric-bar"><div id="scoreFluency" class="metric-fill" style="width:0%"></div></div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-2 gap-3">
+                  <p class="font-semibold text-slate-800">Grammar range and control</p>
+                  <p id="scoreGrammarText" class="text-slate-500 text-sm shrink-0"></p>
+                </div>
+                <div class="metric-bar"><div id="scoreGrammar" class="metric-fill" style="width:0%"></div></div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-2 gap-3">
+                  <p class="font-semibold text-slate-800">Lexical range</p>
+                  <p id="scoreLexisText" class="text-slate-500 text-sm shrink-0"></p>
+                </div>
+                <div class="metric-bar"><div id="scoreLexis" class="metric-fill" style="width:0%"></div></div>
+              </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-4">
+              <div class="glass-soft p-5">
+                <p class="text-sm uppercase tracking-[.18em] text-slate-400 mb-3">Three strengths</p>
+                <ul id="strengthsList" class="space-y-3 text-slate-700 text-sm sm:text-base"></ul>
+              </div>
+              <div class="glass-soft p-5">
+                <p class="text-sm uppercase tracking-[.18em] text-slate-400 mb-3">Three B2 next steps</p>
+                <ul id="tipsList" class="space-y-3 text-slate-700 text-sm sm:text-base"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-5 min-w-0">
+            <div class="glass-soft p-5 sm:p-6">
+              <div class="chip bg-white/60 text-slate-600 mb-3">Transcript reflection</div>
+              <div id="finalTranscript" class="max-h-[38vh] overflow-y-auto scroll-soft rounded-[22px] bg-white/70 p-4 sm:p-5 text-slate-700 leading-7 sm:leading-8 text-sm sm:text-base break-words"></div>
+            </div>
+
+            <div class="glass-soft p-5 sm:p-6">
+              <div class="chip bg-white/60 text-slate-600 mb-3">Your recording</div>
+              <p class="text-slate-500 mb-4 text-sm sm:text-base">
+                Only save the audio if you feel happy with it. You can listen first, then decide.
+              </p>
+
+              <audio id="audioPlayback" controls="" class="audio-player mb-4 hide"></audio>
+
+              <div class="controls-stack">
+                <button id="revealAudioBtn" class="btn bg-white/80 text-slate-800 border border-white/80 hide">
+                  Let me listen first
+                </button>
+                <a id="downloadBtn" class="btn bg-slate-900 text-white hide text-center" download="bright-english-recording.webm">
+                  Save my recording
+                </a>
+                <button class="btn bg-[rgba(215,245,234,.75)] text-slate-800" onclick="restartAll()">
+                  Practise another task
+                </button>
+              </div>
+            </div>
+
+            <div class="glass-soft p-5 sm:p-6">
+              <div class="chip bg-white/60 text-slate-600 mb-3">Kind reminder</div>
+              <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                This practice tool is designed to help you improve, not to judge you.
+                A strong B2 speaker is not perfect — they are clear, organised and flexible.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="mt-8 text-center text-xs sm:text-sm text-slate-400">
+        Bright English · Calm B2 speaking practice · Best experience in Chrome or Edge
+      </footer>
+    </div>
+  </div>
+
+  
+
+
+<div style="display: contents;"></div><pintoolbox-overlay></pintoolbox-overlay>
+  <script src="js/speaking.js"></script>
+</body></html>

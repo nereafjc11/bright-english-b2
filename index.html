@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1ff">
+  <title>Bright English · B2 Learning Hub</title>
+  <style>
+    :root{--ink:#201735;--line:#e6def6}
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;margin:0}
+    body{
+      display:flex;flex-direction:column;overflow:hidden;
+      background:#f6f2ff;color:var(--ink);
+      font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif
+    }
+    .app-header{
+      flex:0 0 auto;min-height:72px;
+      background:#211638;color:white;
+      padding:12px clamp(16px,3vw,40px);
+      display:flex;align-items:center;justify-content:space-between;
+      gap:16px;flex-wrap:wrap;
+      box-shadow:0 4px 18px rgba(30,18,55,.10);
+      position:relative;z-index:2
+    }
+    .brand{font-weight:900;letter-spacing:.04em;font-size:15px}
+    .brand small{display:block;font-size:10px;opacity:.68;letter-spacing:.16em;margin-top:3px}
+    nav{display:flex;gap:8px;flex-wrap:wrap}
+    nav button{
+      border:1px solid #ffffff30;background:#ffffff0d;color:#fff;
+      padding:10px 18px;border-radius:999px;font-weight:750;
+      cursor:pointer;font-size:13px;transition:background .18s ease,color .18s ease
+    }
+    nav button:hover{background:#ffffff20}
+    nav button[aria-current="page"]{
+      background:#e8ddff;color:#2d1c55;border-color:#e8ddff
+    }
+    main{flex:1 1 auto;min-height:0;overflow:hidden;padding:0}
+    iframe{
+      display:block;width:100%;height:100%;min-height:0;
+      border:0;border-radius:0;background:#f6f2ff;
+      box-shadow:none
+    }
+    @media(max-width:650px){
+      .app-header{min-height:66px;padding:10px 12px;gap:10px}
+      .brand{font-size:13px}
+      nav{gap:5px}
+      nav button{padding:9px 12px;font-size:12px}
+    }
+    @media(max-width:390px){
+      .app-header{align-items:flex-start;flex-direction:column}
+      nav{width:100%}
+      nav button{flex:1}
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">BRIGHT ENGLISH <small>B2 LEARNING HUB</small></div>
+    <nav aria-label="Secciones principales">
+      <button type="button" data-page="grammar.html" aria-current="page">Grammar</button>
+      <button type="button" data-page="speaking.html">Speaking</button>
+      <button type="button" data-page="writing.html">Writing</button>
+    </nav>
+  </header>
+<main>
+    <iframe id="module" src="grammar.html" title="Grammar Studio"></iframe>
+  </main>
+  <script>
+    const labels = {
+      "grammar.html": ["Grammar Studio", "Grammar"],
+      "speaking.html": ["Speaking Practice", "Speaking"],
+      "writing.html": ["Writing Studio", "Writing"]
+    };
+    const frame = document.getElementById("module");
+    const buttons = [...document.querySelectorAll("nav button[data-page]")];
+
+    function setActivePage(page) {
+      const knownPage = labels[page] ? page : "grammar.html";
+      buttons.forEach(button => {
+        const active = button.dataset.page === knownPage;
+        if (active) button.setAttribute("aria-current", "page");
+        else button.removeAttribute("aria-current");
+      });
+      document.title = `Bright English · ${labels[knownPage][1]}`;
+    }
+
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        const page = button.dataset.page;
+        setActivePage(page);
+        if (!frame.src.endsWith("/" + page) && !frame.src.endsWith(page)) {
+          frame.src = page;
+        }
+      });
+    });
+
+    // Keep the highlighted tab aligned with the actual module shown in the iframe,
+    // including when the iframe is reloaded or its URL changes.
+    frame.addEventListener("load", () => {
+      const currentFile = frame.getAttribute("src").split("/").pop().split("?")[0];
+      setActivePage(currentFile);
+    });
+
+    setActivePage("grammar.html");
+  </script>
+</body>
+</html>
